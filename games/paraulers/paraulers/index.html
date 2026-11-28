@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paraulers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a typing duel, playful but readable
+   IDEA a pixel-art war table: parchment scrolls, wooden plaques and ribbons from the same kingdom as the arena
+   PICTURE the arena itself, framed by Tiny Swords UI pieces (CC0) used as nine-slice borders
+   COLOUR night-blue table, parchment #f1e2b6 panels with brown ink, blue team vs red team, purple ink, gold ribbon
+   TYPE Pixelify Sans for game chrome + Nunito for words and text
+   LAYOUT wide: arena full height on the left, enemy plaque / legend scroll / your plaque on the right; narrow: stacked */
+:root{color-scheme:dark;--bg:#1b2033;--ink:#3a2a16;--ink2:#6b5534;--paper:#f3e6bd;--paper2:#e8d6a2;--blue:#3d8bf0;--red:#e5483d;--tinta:#8b5cf6;--gold:#f6c744;--ok:#2f9e5a;--bad:#c2372c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 30% 20%,#27304a,var(--bg) 70%);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;cursor:url(assets/ui/cursor.png) 2 2,auto}
+button,input{cursor:inherit}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"foe" "stage" "me";max-width:820px;margin:0 auto;padding:8px max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:8px}
+
+/* ---- Tiny Swords nine-slice pieces ---- */
+.wood{border:14px solid transparent;border-image:url(assets/ui/carved.png) 24 fill / 14px stretch;image-rendering:pixelated}
+.scroll{border:36px solid transparent;border-width:30px 30px 40px;border-image:url(assets/ui/banner.png) 24 24 32 24 fill / 30px 30px 40px stretch;image-rendering:pixelated}
+.ribbon{display:inline-grid;place-items:center;height:46px;padding:0 44px 8px;border:0 solid transparent;border-width:0 40px;border-image:url(assets/ui/ribbon_yellow.png) 0 52 fill / 0 40px stretch;image-rendering:pixelated;font:700 22px 'Pixelify Sans',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+.ribbon.blue{border-image-source:url(assets/ui/ribbon_blue.png)}
+.ribbon.red{border-image-source:url(assets/ui/ribbon_red.png)}
+.btn{display:grid;place-items:center;min-height:52px;padding:0 6px 6px;border:12px solid transparent;border-width:11px 16px 17px;border-image:url(assets/ui/btn_blue.png) 11 16 17 16 fill / 11px 16px 17px stretch;image-rendering:pixelated;background:none;font:700 19px 'Pixelify Sans',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);white-space:nowrap}
+.btn:hover{border-image-source:url(assets/ui/btn_hover.png);color:#3a2a16;text-shadow:none}
+.btn:active{border-image-source:url(assets/ui/btn_blue_down.png);transform:translateY(2px)}
+.btn.red{border-image-source:url(assets/ui/btn_red.png)}
+.btn.red:active{border-image-source:url(assets/ui/btn_red_down.png)}
+.btn:disabled{border-image-source:url(assets/ui/btn_off.png);color:#8a7452;text-shadow:none;cursor:wait}
+.btn.locked{display:flex;align-items:center;justify-content:center;border-image-source:url(assets/ui/btn_off.png);color:#8a7452;text-shadow:none;cursor:not-allowed;transform:none}
+.btn.locked::before{content:"";display:block;flex:none;width:18px;height:22px;margin-right:6px;background:url(assets/ui/icon_lock.png) center/contain no-repeat;image-rendering:pixelated}
+.btn small{display:block;font:700 13px Nunito,sans-serif;opacity:.9}
+.sq{width:44px;height:44px;display:grid;place-items:center;border:0;background:url(assets/ui/sq_blue.png) center/100% 100% no-repeat;image-rendering:pixelated;padding:0 0 4px}
+.sq:hover{background-image:url(assets/ui/sq_hover.png)}
+.sq:active{background-image:url(assets/ui/sq_blue_down.png)}
+.sq img{width:34px;height:34px;image-rendering:pixelated}
+.sq.off img{opacity:.35}
+
+/* ---- HUD ---- */
+.bar{grid-area:foe;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 10px;align-items:center}
+.bar .hp3{grid-column:1/-1;grid-row:2}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.who .ribbon{height:40px;font-size:18px;padding:0 6px 7px}
+.hp3{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:5px}
+.hp{position:relative;height:22px;background:#3a2a16;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 2px #2a1d0e}
+.hp i{position:absolute;inset:2px auto 2px 2px;width:100%;max-width:calc(100% - 4px);background:var(--red);border-radius:2px;transition:width .25s}
+.blue .hp i{background:var(--blue)}
+.hp b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px 'Pixelify Sans',sans-serif;color:#fff;text-shadow:0 1px 0 #000}
+.hp.down{opacity:.45}
+.clock{font:700 26px 'Pixelify Sans',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.clock.hot{color:var(--bad)}
+.stage{grid-area:stage;position:relative;display:grid;place-items:center;overflow:hidden}
+#cv{display:block;border-radius:10px;box-shadow:0 0 0 4px #2a1d0e,0 0 0 7px #a07b45,0 10px 30px rgba(0,0,0,.5);background:#47aba9}
+
+/* ---- overlays / menu ---- */
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:14px;background:rgba(15,18,30,.35)}
+.card{position:relative;width:min(460px,100%);text-align:center;color:var(--ink)}
+.card .ribbon{margin:-6px auto 6px}
+.title{font-size:clamp(28px,6vw,38px)!important;height:64px!important;padding-bottom:12px!important;border-width:0 52px!important;border-image-width:0 52px!important}
+.card p{margin:0 0 12px;color:var(--ink2)}
+.card h3{font:700 22px 'Pixelify Sans',sans-serif;margin:0 0 10px;color:var(--ink)}
+.stack{display:grid;gap:10px;margin:6px 0 10px}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.key{font-size:13px;margin:0!important}
+.key b,.rules b{color:var(--ink)}
+.key.warn{color:var(--bad)!important;font-weight:800}
+.rules{text-align:left;margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.rules li{padding-left:12px;border-left:3px solid #c9ad72}
+.cycle{position:relative;width:min(230px,62%);aspect-ratio:1;margin:54px auto 52px}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;font:700 15px 'Pixelify Sans',sans-serif;color:var(--ink);background:var(--paper2);border-radius:10px;padding:0 8px 4px;box-shadow:inset 0 0 0 2px #c9ad72}
+.node canvas{width:62px;height:62px;margin-top:-6px}
+.back{position:absolute;top:-6px;right:-6px}
+.code{font:700 44px 'Pixelify Sans',sans-serif;letter-spacing:.2em;color:var(--ink);background:var(--paper2);border-radius:8px;padding:4px 0 4px .2em;margin:0 0 8px;box-shadow:inset 0 0 0 3px #c9ad72}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.field input,#name{width:100%;font:800 20px Nunito,sans-serif;padding:9px 12px;border-radius:8px;border:3px solid #a07b45;background:#fff8e2;color:var(--ink);outline:none}
+.field input{text-transform:uppercase;letter-spacing:.2em;font-family:'Pixelify Sans',sans-serif}
+.field input:focus,#name:focus{border-color:var(--blue)}
+.status{min-height:22px;font-size:14px;color:var(--ink2);margin:8px 0 0}
+.status.warn{color:var(--bad)}
+.dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.sep{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px;margin:12px 0}
+.sep::before,.sep::after{content:"";flex:1;height:2px;background:#c9ad72}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.stats div{background:var(--paper2);border-radius:8px;padding:6px 4px;font-size:13px;color:var(--ink2);box-shadow:inset 0 0 0 2px #c9ad72}
+.stats strong{display:block;font:700 26px 'Pixelify Sans',sans-serif;color:var(--ink)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.row .btn{min-width:150px}
+.count{font:700 130px 'Pixelify Sans',sans-serif;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.45)}
+.credit{font-size:12px;color:#8a7452;margin-top:10px}
+
+/* ---- side panels ---- */
+.legend{grid-area:legend;display:none}
+.units{display:grid;gap:6px}
+.units div{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--paper2);border-radius:8px;padding:2px 10px 2px 2px;font-size:13px;color:var(--ink2);line-height:1.25;box-shadow:inset 0 0 0 2px #c9ad72}
+.units strong{display:block;color:var(--ink);font:700 16px 'Pixelify Sans',sans-serif}
+.units em{font:700 15px 'Pixelify Sans',sans-serif;font-style:normal;color:#6a3fd1;white-space:nowrap}
+.units canvas{width:50px;height:50px}
+.me{grid-area:me;display:grid;gap:8px}
+.me .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.ink{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.ink span{font:700 16px 'Pixelify Sans',sans-serif;color:#6a3fd1;white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.cells i{height:18px;background:#3a2a16;border-radius:3px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px #2a1d0e}
+.cells i::after{content:"";position:absolute;inset:2px;width:var(--f,0%);max-width:calc(100% - 4px);background:var(--tinta);border-radius:2px}
+.cells i.full::after{width:100%}
+.typing{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#in{width:100%;font:800 26px Nunito,sans-serif;padding:8px 14px;border-radius:8px;border:3px solid #a07b45;background:#fff8e2;color:var(--ink);outline:none;letter-spacing:.02em}
+#in::placeholder{color:#b49a6c}
+#in:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,139,240,.25)}
+#in.bad{border-color:var(--bad);animation:shake .25s}
+#in.good{border-color:var(--ok)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:24px;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint b{color:var(--ink)}
+.hint .def{color:var(--ok);font-weight:800}
+.hint .no{color:var(--bad);font-weight:800}
+.legend h3{margin:0;font:700 19px 'Pixelify Sans',sans-serif;color:var(--ink)}
+.legend p{margin:0;font-size:14px;color:var(--ink2)}
+
+@media(min-width:900px){
+  .app{max-width:1400px;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"stage foe" "stage legend" "stage me";gap:10px 16px}
+  .legend{display:grid;align-content:start;gap:8px;overflow:auto}
+  .hint{white-space:normal;min-height:44px}
+}
+@media(max-width:520px){.clock{font-size:20px}.who .ribbon{font-size:15px}.row .btn{min-width:0;flex:1;font-size:16px;padding:0 2px 6px}.btn{font-size:17px}#in{font-size:21px;padding:6px 10px}.hp{height:18px}.scroll{border-width:24px 22px 32px;border-image-width:24px 22px 32px}}
+@media(max-height:760px){.card p{margin-bottom:8px}.rules{font-size:14px;gap:4px}}
+@media(prefers-reduced-motion:reduce){#in.bad{animation:none}.dots::after{animation:none;content:"..."}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="bar wood">
+    <div class="who"><span class="ribbon red" id="foeName">Bot</span></div>
+    <div class="hp3" id="foeHp"><div class="hp"><i></i><b>50</b></div><div class="hp"><i></i><b>100</b></div><div class="hp"><i></i><b>50</b></div></div>
+    <div class="row" style="flex-wrap:nowrap;gap:10px;align-items:center"><span class="clock" id="clock">3:00</span><button class="sq" id="mute" title="So" aria-label="Activa o silencia el so"><img src="assets/ui/icon03.png" alt=""></button></div>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="cv" aria-label="Arena de joc"></canvas>
+
+    <div class="over" id="menu">
+      <!-- main -->
+      <div class="card scroll" id="scrMain">
+        <span class="ribbon title">Paraulers</span>
+        <p>Cada paraula que escrius es converteix en un soldat.</p>
+        <div class="stack">
+          <button class="btn" id="goSolo" disabled>Un jugador<small>contra el bot</small></button>
+          <button class="btn red" id="goMulti" disabled>Multijugador<small>contra un amic, en línia</small></button>
+          <button class="btn" id="goHow">Com es juga</button>
+        </div>
+        <div class="credit" id="loadMsg">Carregant el diccionari…</div>
+      </div>
+      <!-- solo: difficulty -->
+      <div class="card scroll" id="scrSolo" hidden>
+        <button class="sq back" data-back title="Enrere" aria-label="Enrere"><img src="assets/ui/icon01.png" alt=""></button>
+        <span class="ribbon blue">Un jugador</span>
+        <h3>Tria la dificultat del bot</h3>
+        <div class="diff">
+          <button class="btn" data-d="facil">Fàcil</button>
+          <button class="btn" data-d="normal" data-lock>Normal</button>
+          <button class="btn red" data-d="dificil" data-lock>Difícil</button>
+        </div>
+        <p class="key" id="lockMsg">Guanya el bot fàcil per desbloquejar Normal i Difícil.</p>
+      </div>
+      <!-- multiplayer -->
+      <div class="card scroll" id="scrMulti" hidden>
+        <button class="sq back" data-back title="Enrere" aria-label="Enrere"><img src="assets/ui/icon01.png" alt=""></button>
+        <span class="ribbon red">Multijugador</span>
+        <div id="mpHome">
+          <p>Un crea la partida i passa el codi; l'altre obre aquesta mateixa pàgina i s'hi uneix.</p>
+          <input id="name" maxlength="14" placeholder="El teu nom" autocomplete="off" spellcheck="false" style="margin-bottom:10px">
+          <button class="btn red" id="mpCreate" style="width:100%">Crea una partida</button>
+          <div class="sep">o uneix-te amb un codi</div>
+          <div class="field"><input id="mpCode" maxlength="4" placeholder="CODI" autocomplete="off" spellcheck="false"><button class="btn" id="mpJoin">Entra</button></div>
+          <div class="status" id="mpStatus"></div>
+        </div>
+        <div id="mpRoom" hidden>
+          <p>Passa aquest codi al teu rival:</p>
+          <div class="code" id="mpRoomCode">----</div>
+          <p class="dots" id="mpWait">Esperant el rival</p>
+          <div class="status warn" id="mpNote"></div>
+          <button class="btn" id="mpCancel" style="width:100%">Cancel·la</button>
+        </div>
+      </div>
+      <!-- how to play -->
+      <div class="card scroll" id="scrHow" hidden>
+        <button class="sq back" data-back title="Enrere" aria-label="Enrere"><img src="assets/ui/icon01.png" alt=""></button>
+        <span class="ribbon">Com es juga</span>
+        <ul class="rules">
+          <li>Destrueix les torres de l'adversari.</li>
+          <li>Escriu la paraula que vulguis per <b>atacar</b>.</li>
+          <li>Escriu les paraules de l'enemic per <b>defensar-te</b>.</li>
+        </ul>
+        <div class="cycle" aria-label="Cavaller guanya escuder, escuder guanya bruixot, bruixot guanya gegant, gegant guanya cavaller">
+          <svg viewBox="0 0 300 300" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a2b1d"/></marker></defs><g fill="none" stroke="#7a2b1d" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"><path d="M200.8 50.2 A112 112 0 0 1 249.8 99.2"/><path d="M249.8 200.8 A112 112 0 0 1 200.8 249.8"/><path d="M99.2 249.8 A112 112 0 0 1 50.2 200.8"/><path d="M50.2 99.2 A112 112 0 0 1 99.2 50.2"/></g></svg>
+          <div class="node" style="left:50%;top:0"><canvas data-u="cavaller" width="108" height="108"></canvas>Cavaller</div>
+          <div class="node" style="left:100%;top:50%"><canvas data-u="escuder" width="108" height="108"></canvas>Escuder</div>
+          <div class="node" style="left:50%;top:100%"><canvas data-u="bruixot" width="108" height="108"></canvas>Bruixot</div>
+          <div class="node" style="left:0;top:50%"><canvas data-u="gegant" width="108" height="108"></canvas>Gegant</div>
+        </div>
+        <p class="key">Cada soldat guanya al que assenyala la fletxa.</p>
+        <button class="btn" data-back style="width:100%">Entesos</button>
+      </div>
+    </div>
+
+    <div class="over" id="countdown" hidden><div class="count" id="countN">3</div></div>
+    <div class="over" id="end" hidden>
+      <div class="card scroll">
+        <span class="ribbon" id="endTitle">Victòria!</span>
+        <p id="endSub"></p>
+        <div class="stats" id="endStats"></div>
+        <p class="key" id="endWait" hidden></p>
+        <div class="row"><button class="btn" id="again">Torna a jugar</button><button class="btn red" id="toMenu">Menú</button></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="legend wood">
+    <h3>Soldats</h3>
+    <div class="units" id="unitInfo"></div>
+    <p>Les paraules no es poden repetir. Per escriure l·l també val <b>l.l</b>.</p>
+  </aside>
+
+  <footer class="me wood blue">
+    <div class="top">
+      <div class="who"><span class="ribbon blue" id="myName">Tu</span></div>
+      <div class="hp3" id="myHp"><div class="hp"><i></i><b>50</b></div><div class="hp"><i></i><b>100</b></div><div class="hp"><i></i><b>50</b></div></div>
+    </div>
+    <div class="ink"><span>Tinta</span><div class="cells" id="cells"></div><span id="inkN">6</span></div>
+    <div class="typing">
+      <input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escriu una paraula…" enterkeyhint="send" disabled>
+      <div class="hint" id="hint">Tria un mode de joc per començar.</div>
+    </div>
+  </footer>
+</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
