@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bola va!</title>
+<meta name="claude:search" content="Bola va! és un joc de mecanografia de Nadal per a principiants: ets un gat que fa caure les decoracions de l'arbre (boles, mitjons, llaços i regals) prement la lletra que porta cada una. Deu nivells progressius des de F i J fins a paraules nadalenques, amb teclat en pantalla de colors per dit, estrelles i rècord de velocitat. Escenes en pixel art que canvien a cada nivell: casa, poble nevat, escola, museu, fira i muralla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: juganer i càlid, per a nens i principiants; frases curtes, cap pressa.
+   IDEA: escenes de Nadal en pixel art que canvien a cada nivell; el teclat és la catifa d'on salta el gat.
+   PICTURE: l'arbre gran amb boles-lletra; el gat atigrat hi salta i les fa caure a terra.
+   COLOUR and TYPE: fusta i maó càlids, vermell de mitjó, or com a accent; Lilita One (lletres clares i gruixudes) per a títols i lletres, Baloo 2 per al text.
+   LAYOUT: barra petita a dalt, escena 16:9 al centre, teclat de dits a sota; s'apila en mòbil. */
+:root{color-scheme:light dark;--wall:light-dark(#6b3416,#2a1409);--wall2:light-dark(#8a2a1e,#4a1a12);--floor:#5b3422;--ink:#fff7ea;--soft:#f6d9b8;--gold:#ffc94a;--fir:#1f6b3a;--fir2:#2b8a4b;--panel:light-dark(#4a210c,#1a0b04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,14px);background:var(--panel)}
+h1{margin:0;font:400 clamp(26px,4vw,36px)/1.05 "Lilita One","Baloo 2",sans-serif}
+.hud{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:16px}
+.hud b{color:var(--gold);font-weight:800}
+.pill{border:2px solid #ffffff40;background:#0002;border-radius:99px;padding:6px 14px;min-height:44px}
+main{max-width:1100px;margin:0 auto;padding:8px max(3vw,10px) 24px}
+.tip{text-align:center;font-size:18px;min-height:30px;margin:6px 0;color:var(--soft)}
+.scene{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1672/941;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0006}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.timer{height:10px;border-radius:9px;background:#0003;max-width:1100px;margin:4px auto 0;overflow:hidden;display:none}
+.timer i{display:block;height:100%;background:var(--gold);width:100%;transition:width .25s linear}
+.kb{display:grid;gap:6px;max-width:760px;margin:14px auto 0;user-select:none}
+.row{display:flex;gap:6px;justify-content:center}
+.k{flex:0 1 54px;height:50px;border-radius:10px;border:0;font-weight:800;font-size:20px;color:#2a1508;box-shadow:inset 0 -4px 0 #0003;position:relative;opacity:.55;transition:transform .08s,opacity .2s}
+.k.on{opacity:1}
+.k.home::after{content:"";position:absolute;left:40%;right:40%;bottom:8px;height:3px;border-radius:2px;background:#2a150890}
+.k.want{opacity:1;outline:4px solid #fff;animation:pulse 1s infinite}
+.k.bad{background:#ff8a8a!important}
+.k.hit{transform:translateY(3px)}
+@keyframes pulse{50%{outline-color:var(--gold)}}
+.f0{background:#ff9fb2}.f1{background:#ffcf7a}.f2{background:#9fe0a8}.f3{background:#8fd3ff}.f4{background:#8fd3ff}.f5{background:#9fe0a8}.f6{background:#ffcf7a}.f7{background:#ff9fb2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px;margin-top:10px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.ov{position:fixed;inset:0;background:#1a0408d0;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+.ov[hidden]{display:none}
+.card{background:var(--wall2);border-radius:20px;padding:clamp(18px,4vw,32px);max-width:640px;width:100%;box-shadow:0 20px 60px #0008}
+.card h2{margin:0 0 6px;font-family:"Lilita One","Baloo 2",sans-serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.05}
+.card p{margin:6px 0 14px;color:var(--soft)}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.map div{text-align:center;font-size:13px;line-height:1.1;color:var(--soft);padding:6px 2px;border-radius:10px;border:2px solid transparent}
+.map img{width:100%;max-width:44px;height:48px;object-fit:contain;display:block;margin:0 auto 4px}
+.map .lock{opacity:.35;filter:grayscale(1)}
+.map .cur{border-color:var(--gold);background:#0003}
+.map .st{color:var(--gold);letter-spacing:-1px;font-size:12px}
+.tip .w{opacity:.55}.tip .now{color:#fff;background:#0004;border-radius:8px;padding:0 6px;font-weight:800;opacity:1}.tip .done{color:var(--gold)}
+.timer.late i{background:#ff6b6b}
+.say{font:400 46px "Lilita One",sans-serif;fill:#fff;stroke:#3a0a0a;stroke-width:8px;paint-order:stroke}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.lv button{background:#0003;border:2px solid #ffffff30;border-radius:14px;padding:10px 12px;text-align:left;min-height:64px;line-height:1.2}
+.lv button:hover{border-color:var(--gold)}
+.lv small{display:block;color:var(--soft);font-size:14px}
+.lv .st{color:var(--gold);font-size:15px}
+.big{background:var(--gold);color:#3a1a05;border:0;border-radius:14px;padding:10px 22px;font-weight:800;min-height:48px;font-size:19px}
+.ghost{background:transparent;border:2px solid #ffffff50;border-radius:14px;padding:8px 18px;min-height:48px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+label.chk{display:flex;gap:10px;align-items:center;margin:14px 0 4px;min-height:44px}
+label.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.stars{font-size:46px;color:var(--gold);letter-spacing:6px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.stats div{background:#0003;border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font-size:26px;color:var(--gold)}
+#cat{transition:transform .38s cubic-bezier(.3,1.4,.5,1)}
+.no #catImg{animation:no .4s}
+@keyframes no{20%{transform:translateX(-12px)}60%{transform:translateX(12px)}}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.glow{animation:glow 1.1s infinite}
+.ltr{font:400 60px "Lilita One","Baloo 2",sans-serif;fill:#fff;stroke:#3a0a0a;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
+@keyframes glow{50%{opacity:.25}}
+@media(max-width:600px){.k{height:42px;font-size:16px;border-radius:8px}.row{gap:4px}.kb{gap:4px}.tip{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bola va!</h1>
+  <div class="hud">
+    <span id="lvName">Nivell 1</span>
+    <span>Queden: <b id="left">0</b></span>
+    <span>Ratxa: <b id="streak">0</b></span>
+    <span>Errors: <b id="errs">0</b></span>
+    <button class="pill" id="mus" aria-pressed="true">Música: sí</button><button class="pill" id="snd" aria-pressed="true">So: sí</button>
+    
+  </div>
+</header>
+<main>
+  <div class="tip" id="tip">Prem «Comença» per jugar.</div>
+  <div class="scene">
+    <svg viewBox="0 0 1672 941" id="svg" aria-label="Sala de Nadal amb arbre de boles i un gat">
+      <image id="bgImg" href="img/bg.webp" width="1672" height="941"/>
+      <g id="treeG">
+      <image href="img/tree.webp" x="650" y="70" width="565" height="820"/>
+      <image href="img/gift1.webp" x="505" y="760" width="160" height="152"/>
+      <image href="img/gift0.webp" x="1080" y="790" width="112" height="118"/>
+      </g>
+      <g id="balls"></g>
+      <g id="floorBalls"></g>
+      <g id="fx"></g>
+      <g id="cat" style="transform:translate(240px,700px)"><image id="catImg" href="img/cat0.webp" width="246" height="220"/></g>
+    </svg>
+  </div>
+  <div class="timer" id="timer"><i id="timerBar"></i></div>
+  <div class="kb" id="kb" aria-label="Teclat en pantalla"></div>
+  <div class="legend">
+    <span style="--c:#ff9fb2">Petit</span><span style="--c:#ffcf7a">Anular</span><span style="--c:#9fe0a8">Cor</span><span style="--c:#8fd3ff">Índex</span><span>Polzes: espai</span><span>Esc: pausa</span>
+  </div>
+</main>
+
+<div class="ov" id="menu">
+  <div class="card">
+    <h2>Bola va!</h2>
+    <p>Ets un gat entremaliat. Cada decoració de l'arbre porta una lletra: fes-les caure totes!</p>
+    <p id="prog"></p>
+    <div class="map" id="map" aria-label="Progrés dels nivells"></div>
+    <div class="acts"><button class="big" id="go">Comença</button><button class="ghost" id="reset" hidden>Tornar a començar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="pause" hidden>
+  <div class="card"><h2>En pausa</h2><p>El gat s'està rentant les orelles. Quan vulguis, continua.</p><div class="acts"><button class="big" id="resume">Continua</button></div></div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="card">
+    <div class="stars" id="eStars"></div>
+    <h2 id="eTitle">Arbre pelat!</h2>
+    <p id="eMsg"></p>
+    <div class="stats"><div><b id="eAcc">0%</b>Encerts</div><div><b id="eTime">0 s</b>Temps</div><div><b id="eBest">0</b>Millor ratxa</div><div><b id="eDpm">0</b>Per minut</div></div>
+    <p id="eRec" style="margin:0"></p>
+    <div class="acts"><button class="big" id="eNext">Següent nivell</button><button class="ghost" id="eAgain">Repetir</button></div>
+  </div>
+</div>
+
+<script>
+{
+const LEVELS=[
+  {n:"F i J",keys:"fj",tip:"Índex esquerre a la F, índex dret a la J."},
+  {n:"D i K",keys:"dk",tip:"Els dits del cor: D i K. Tornen a F i J."},
+  {n:"S i L",keys:"sl",tip:"Els anulars: S i L."},
+  {n:"A i Ñ",keys:"añ",tip:"Els dits petits: A i Ñ. Ja tens la fila del mig!"},
+  {n:"G i H",keys:"gh",tip:"Els índexs s'estiren cap al centre: G i H."},
+  {n:"E i I",keys:"ei",tip:"Puja el dit del cor: E i I. Després torna a casa."},
+  {n:"R i U",keys:"ru",tip:"Els índexs pugen: R i U."},
+  {n:"Fila de dalt",keys:"wotyqp",tip:"W O T Y Q P: tota la fila de dalt."},
+  {n:"Fila de baix",keys:"cvbnmxz",tip:"Baixa els dits: C V B N M X Z."},
+  {n:"Paraules de Nadal",words:["gat","neu","nadal","arbre","estel","regal","fred","pessebre","caga","bola","xocolata","canelons"],tip:"Escriu la paraula sencera, lletra a lletra."}
+];
+const ROWS=["qwertyuiop","asdfghjklñ","zxcvbnm"];
+const FINGER={q:0,a:0,z:0,w:1,s:1,x:1,e:2,d:2,c:2,r:3,f:3,v:3,t:3,g:3,b:3,y:4,h:4,n:4,u:4,j:4,m:4,i:5,k:5,o:6,l:6,p:7,"ñ":7};
+const FNAME=["dit petit esquerre","anular esquerre","dit del cor esquerre","índex esquerre","índex dret","dit del cor dret","anular dret","dit petit dret"];
+const SLOTS=(()=>{const T=.898,rows=[[200,189,434,2],[330,114,505,3],[450,89,534,3],[590,94,547,4],[720,40,600,4]],out=[];for(const[y,l,r,n]of rows){const m=(r-l)*(n==4?.06:n==3?.16:.24),a=l+m,b=r-m;for(let i=0;i<n;i++)out.push({x:Math.round(650+T*(a+(b-a)*i/(n-1))),y:Math.round(70+T*y)})}return out})();
+// bottom row first, snaking; rev = the cat moves right-to-left on that row
+const ORDER=(()=>{const rows=[[12,13,14,15],[8,9,10,11],[5,6,7],[2,3,4],[0,1]];return rows.flatMap((r,i)=>(i%2?[...r].reverse():r).map(k=>({k,rev:i%2==1})))})();
+let DX=0;
+const slotOf=j=>{const s=SLOTS[ORDER[j%16].k];return{x:s.x+DX,y:s.y}};
+const DECOS=[
+  {n:"boles",img:j=>["ball0","ball1","ball3","ball2"][j%4],x:-52,y:-62,w:104,h:126,ty:38},
+  {n:"mitjons",img:()=>"stock",x:-38,y:-62,w:76,h:131,ty:36},
+  {n:"llaços",img:()=>"bow",x:-62,y:-52,w:124,h:105,ty:10},
+  {n:"regals",img:j=>j%2?"gift1":"gift0",x:-50,y:-56,w:100,h:104,ty:28}];
+const decoFor=(lv,j)=>DECOS[LEVELS[lv].words?j%4:lv%4];
+const SCENES=[["bg","a casa"],["bg1","al poble nevat"],["bg2","al pati de l'escola"],["bg3","al museu Dalí",-650],["bg4","a la fira de Nadal"],["bg5","a la muralla"]];
+SCENES.forEach(([f])=>{const im=new Image();im.src=`img/${f}.webp`});
+const sceneOf=i=>SCENES[i%SCENES.length];
+const TIMED=4,HINTS_UNTIL=4,NEED=2;
+const $=id=>document.getElementById(id);
+let save={};try{save=JSON.parse(localStorage.getItem("gatArbre")||"{}")}catch(e){}
+save.lvl=Math.min(save.lvl||0,LEVELS.length-1);save.miss=save.miss||{};save.dpm=save.dpm||{};
+const store=()=>{try{localStorage.setItem("gatArbre",JSON.stringify(save))}catch(e){}};
+let lv=0,queue=[],idx=0,errs=0,streak=0,best=0,hits=0,t0=0,playing=false,paused=0,late=false,wrongOnKey=0,timerId=0,limit=0,words=[],wordAt=[];
+let sound=save.sound!==false,musicOn=save.music!==false;
+
+// keyboard
+$("kb").innerHTML=ROWS.map((r,i)=>`<div class="row" style="padding-left:${i*14}px">${[...r].map(c=>`<button class="k f${FINGER[c]}${c=="f"||c=="j"?" home":""}" data-k="${c}" tabindex="-1">${c.toUpperCase()}</button>`).join("")}</div>`).join("");
+$("kb").addEventListener("pointerdown",e=>{const b=e.target.closest(".k");if(b){e.preventDefault();press(b.dataset.k)}});
+
+// cat
+const FR=[...Array(12)].map((_,i)=>{const im=new Image();im.src=`img/cat${i}.webp`;return im.src});
+let swatT=0,idleF=0;
+const setF=i=>$("catImg").setAttribute("href",FR[i]);
+setInterval(()=>{if(!swatT){idleF^=1;setF(idleF?1:0)}},450);
+function swat(){clearTimeout(swatT);const seq=[3,4,5,6,7,0];let k=0;(function n(){setF(seq[k++]);swatT=k<seq.length?setTimeout(n,55):0})()}
+function catTo(x,y,flip){$("cat").style.transform=flip?`translate(${x+247}px,${y}px) scale(-1,1)`:`translate(${x-247}px,${y}px)`}
+
+// sound
+const music=new Audio("audio/jingle.mp3");music.loop=true;music.volume=.25;
+function playMusic(){if(musicOn&&music.paused)music.play().catch(()=>{})}
+document.addEventListener("pointerdown",playMusic);document.addEventListener("keydown",playMusic);
+function soundBtns(){$("mus").textContent="Música: "+(musicOn?"sí":"no");$("mus").setAttribute("aria-pressed",musicOn);$("snd").textContent="So: "+(sound?"sí":"no");$("snd").setAttribute("aria-pressed",sound)}
+$("mus").onclick=e=>{e.stopPropagation();musicOn=!musicOn;save.music=musicOn;store();soundBtns();musicOn?music.play().catch(()=>{}):music.pause()};
+$("snd").onclick=()=>{sound=!sound;save.sound=sound;store();soundBtns()};
+soundBtns();
+let ac;
+function tone(f,d,type="sine",v=.15){if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const NOTES=[523,587,659,698,784,880,988,1047];
+
+// lessons
+function learned(i){let s="";for(let j=0;j<=i&&j<9;j++)s+=LEVELS[j].keys;return s}
+function weakOf(i){const L=learned(Math.min(i,8));return Object.entries(save.miss).filter(([k,v])=>v>=2&&L.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])}
+function pick(s){return s[Math.floor(Math.random()*s.length)]}
+function buildQueue(i){
+  const L=LEVELS[i];words=[];wordAt=[];
+  if(L.words){let n=0;for(const x of [...L.words].sort(()=>Math.random()-.5))if(n+x.length<=16){words.push(x);n+=x.length}
+    words.forEach((w,wi)=>{for(const _ of w)wordAt.push(wi)});return words.join("").split("")}
+  const fresh=L.keys,old=i?learned(i-1):"",weak=weakOf(i-1).filter(k=>!fresh.includes(k)),out=[];
+  for(let k=0;k<16;k++){if(old&&k%3==2)out.push(weak.length&&Math.random()<.6?pick(weak):pick(old));else out.push(pick(fresh))}
+  return out;
+}
+function tipWords(){
+  let p=0;$("tip").innerHTML="Paraules: "+words.map((w,wi)=>{const cls=wi==wordAt[idx]?"now":"w";const html=[...w].map((c,ci)=>p+ci<idx?`<span class="done">${c.toUpperCase()}</span>`:c.toUpperCase()).join("");p+=w.length;return`<span class="${cls}">${html}</span>`}).join(" · ");
+}
+function intro(){
+  playing=false;clearInterval(timerId);
+  const l=save.lvl;$("go").textContent=l?`Continua: nivell ${l+1}`:"Comença";$("reset").hidden=!l;
+  $("prog").textContent=l?`Vas pel nivell ${l+1} de ${LEVELS.length}: ${LEVELS[l].n}. Necessites ${NEED} estrelles per passar al següent.`:`${LEVELS.length} nivells, de la F i la J fins a paraules de Nadal. Necessites ${NEED} estrelles per passar de nivell.`;
+  $("map").innerHTML=LEVELS.map((L,i)=>{const st=save[i]||0;return`<div class="${i>l?"lock":""}${i==l?" cur":""}" title="${L.n}"><img src="img/${["ball0","stock","bow","gift0"][i%4]}.webp" alt="">${i+1}<br><span class="st">${"★".repeat(st)}${"☆".repeat(3-st)}</span></div>`}).join("");
+  $("end").hidden=true;$("pause").hidden=true;$("menu").hidden=false;$("go").focus();
+}
+$("go").onclick=()=>start(save.lvl);
+$("reset").onclick=()=>{save={lvl:0,miss:{},dpm:{},sound,music:musicOn};store();intro()};
+$("eAgain").onclick=()=>start(lv);
+$("eNext").onclick=()=>{if(lv>=LEVELS.length-1){start(0)}else start(lv+1)};
+$("resume").onclick=resume;
+
+function start(i){
+  DX=sceneOf(i)[2]||0;$("treeG").setAttribute("transform",`translate(${DX} 0)`);
+  lv=i;queue=buildQueue(i);idx=0;errs=0;streak=0;best=0;hits=0;wrongOnKey=0;t0=0;late=false;playing=true;
+  $("menu").hidden=true;$("end").hidden=true;
+  $("floorBalls").innerHTML="";$("fx").innerHTML="";
+  $("balls").innerHTML=queue.map((c,j)=>{const s=slotOf(j),d=decoFor(i,j);return`<g id="b${j}" transform="translate(${s.x} ${s.y})"><circle class="ring" cy="4" r="70" fill="#fff3" stroke="#fff" stroke-width="6" opacity="0"/><image href="img/${d.img(j)}.webp" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}"/><text class="ltr" y="${d.ty}" text-anchor="middle">${c.toUpperCase()}</text></g>`}).join("");
+  const on=LEVELS[i].words?"abcdefghijklmnopqrstuvwxyzñ":learned(i);
+  document.querySelectorAll(".k").forEach(k=>k.classList.toggle("on",on.includes(k.dataset.k)));
+  const dn=LEVELS[i].words?"de tot":decoFor(i,0).n;
+  $("bgImg").setAttribute("href",`img/${sceneOf(i)[0]}.webp`);
+  $("lvName").textContent=`Nivell ${i+1} de ${LEVELS.length}: ${LEVELS[i].n} · ${dn} ${sceneOf(i)[1]}`;
+  const weak=LEVELS[i].words?[]:weakOf(i-1).filter(k=>!LEVELS[i].keys.includes(k));
+  if(LEVELS[i].words)tipWords();
+  else $("tip").textContent=LEVELS[i].tip+(i==TIMED?" Compte: ara la mestressa torna aviat!":"")+(i==HINTS_UNTIL?" Ara el teclat només t'ajuda si t'equivoques.":"")+(weak.length?` Repàs: ${weak.join(" ").toUpperCase()}.`:"");
+  clearInterval(timerId);
+  const rush=i>=TIMED;$("timer").style.display=rush?"block":"none";$("timer").classList.remove("late");
+  if(rush){limit=queue.length*Math.max(2.6,4.4-.3*(i-TIMED))*1000;$("timerBar").style.width="100%"}
+  hud();target();
+}
+function hud(){$("left").textContent=queue.length-idx;$("streak").textContent=streak;$("errs").textContent=errs}
+function showKey(c){document.querySelector(`.k[data-k="${c}"]`)?.classList.add("want")}
+function target(){
+  document.querySelectorAll(".k.want").forEach(k=>k.classList.remove("want"));
+  if(idx>=queue.length)return celebrate();
+  const c=queue[idx],r=$("b"+idx).querySelector(".ring");r.setAttribute("opacity","1");r.classList.add("glow");
+  if(lv<HINTS_UNTIL)showKey(c);
+  const s=slotOf(idx);catTo(s.x,s.y-30,ORDER[idx%16].rev||s.x<230);
+  if(LEVELS[lv].words)tipWords();
+}
+function press(c){
+  if(!playing||paused)return;
+  if(!t0){t0=performance.now();if(lv>=TIMED)timerId=setInterval(tick,250)}
+  const kb=document.querySelector(`.k[data-k="${c}"]`);
+  if(kb){kb.classList.add("hit");setTimeout(()=>kb.classList.remove("hit"),90)}
+  const want=queue[idx];
+  if(c===want){
+    hits++;streak++;best=Math.max(best,streak);
+    if(!wrongOnKey&&save.miss[c])save.miss[c]=Math.max(0,save.miss[c]-.5);
+    wrongOnKey=0;
+    tone(NOTES[idx%8],.5);tone(NOTES[idx%8]*2,.3,"triangle",.05);
+    swat();drop(idx);idx++;hud();
+    if(streak&&streak%10==0&&!LEVELS[lv].words)$("tip").textContent=`Ratxa de ${streak}! Molt bé, gatet!`;
+    target();
+  }else{
+    errs++;streak=0;wrongOnKey++;save.miss[want]=(save.miss[want]||0)+1;hud();tone(140,.18,"square",.05);
+    const cat=$("cat");cat.classList.remove("no");void cat.getBBox();cat.classList.add("no");
+    if(kb){kb.classList.add("bad");setTimeout(()=>kb.classList.remove("bad"),300)}
+    showKey(want);
+    if(wrongOnKey>=2)$("tip").textContent=`Busca la ${want.toUpperCase()} amb el ${FNAME[FINGER[want]]}.`;
+  }
+}
+function fall(g,x,y,vx,vy,floor,sc,done){
+  let rot=0,b=0;
+  (function step(){
+    vy+=1.4;x+=vx;y+=vy;rot+=vx*4;
+    if(y>floor){y=floor;vy*=-.42;vx*=.7;b++;if(b==1)tone(1400,.08,"triangle",.04)}
+    if(x<40||x>1630)vx*=-1;
+    g.setAttribute("transform",`translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+    if(b<3)requestAnimationFrame(step);else done&&done();
+  })();
+}
+function drop(j){
+  const g=$("b"+j),s=slotOf(j);g.querySelector(".ring").remove();
+  fall(g,s.x,s.y,(Math.random()*2-1)*6+3,-8,850+Math.random()*50,.75,()=>$("floorBalls").appendChild(g));
+}
+function tick(){
+  if(paused)return;
+  const left=limit-(performance.now()-t0);
+  $("timerBar").style.width=Math.max(0,left/limit*100)+"%";
+  if(left<=0&&!late){late=true;clearInterval(timerId);$("timer").classList.add("late");$("timerBar").style.width="100%";
+    $("tip").textContent="La mestressa ja és aquí! Acaba l'arbre igualment (aquesta vegada, com a molt 2 estrelles).";tone(220,.4,"sawtooth",.05)}
+}
+function celebrate(){
+  playing=false;clearInterval(timerId);
+  const secs=t0?(performance.now()-t0)/1000:0,tot=hits+errs,acc=tot?Math.round(hits/tot*100):100;
+  let st=acc>=95?3:acc>=85?2:1;if(late)st=Math.min(st,2);
+  // the cat jumps down beside the bare tree and celebrates
+  const left=DX>-300,cx=left?560+DX:1250+DX;catTo(cx,640,!left);
+  [450,750,1050].forEach((t,k)=>setTimeout(()=>{swat();tone(NOTES[k*2+1],.25,"triangle",.08)},t));
+  setTimeout(()=>{$("fx").innerHTML=`<text class="say" x="${cx}" y="560" text-anchor="middle">${st>=NEED?"Miau!":"Encara no…"}</text>`;
+    if(st>=NEED)[0,1,2,3].forEach(i=>setTimeout(()=>tone(NOTES[i*2]||1047,.4),i*120))},900);
+  setTimeout(()=>finish(st,acc,secs),2000);
+}
+function finish(st,acc,secs){
+  const pass=st>=NEED,last=lv>=LEVELS.length-1,dpm=secs?Math.round(hits/secs*60):0,prev=save.dpm[lv]||0;
+  save[lv]=Math.max(st,save[lv]||0);if(dpm>prev)save.dpm[lv]=dpm;
+  if(pass)save.lvl=Math.min(Math.max(save.lvl||0,lv+1),LEVELS.length-1);
+  store();
+  $("eStars").textContent="★".repeat(st)+"☆".repeat(3-st);
+  $("eTitle").textContent=pass?(last?"Tots els arbres pelats!":"Arbre pelat!"):"Gairebé!";
+  $("eMsg").textContent=pass?(last?"Ja saps on és cada lletra del teclat. Ets el gat més entremaliat de la casa!":st==3?`Perfecte! El proper nivell és ${sceneOf(lv+1)[1]}.`:`Molt bé! El proper nivell és ${sceneOf(lv+1)[1]}. Amb una mica més de calma tindràs tres estrelles.`)
+    :`Has fet caure tot l'arbre, però necessites ${NEED} estrelles (85% d'encerts) per passar. Repeteix-lo a poc a poc: primer la precisió, la velocitat ja vindrà.`;
+  $("eAcc").textContent=acc+"%";$("eTime").textContent=Math.round(secs)+" s";$("eBest").textContent=best;$("eDpm").textContent=dpm;
+  $("eRec").textContent=dpm>prev&&prev?`Nou rècord de velocitat! Abans: ${prev} per minut.`:prev?`El teu rècord en aquest nivell: ${Math.max(prev,dpm)} per minut.`:"";
+  $("eNext").hidden=!pass;$("eNext").textContent=last?"Tornar a començar":"Següent nivell";$("eAgain").textContent=pass?"Repetir":"Torna-ho a provar";
+  $("end").hidden=false;($("eNext").hidden?$("eAgain"):$("eNext")).focus();
+}
+function pause(){if(!playing||paused)return;paused=performance.now();$("pause").hidden=false;$("resume").focus()}
+function resume(){if(!paused)return;if(t0)t0+=performance.now()-paused;paused=0;$("pause").hidden=true}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Escape"){paused?resume():pause();return}
+  if(e.repeat||paused||!$("menu").hidden||!$("end").hidden)return;
+  const k=e.key.toLowerCase();
+  if(k.length===1&&/[a-zñ]/.test(k)){e.preventDefault();press(k)}
+});
+window.addEventListener("blur",pause);
+intro();
+}
+</script>
+</body>
+</html>
