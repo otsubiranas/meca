@@ -29,7 +29,9 @@ async function urlAlumnes() {
 // Desar els resultats al Drive: a la versió web es configura aquí (es guarda només en aquest ordinador)
 if (window.ReptDrive && $('drive-config')) {
   const c = ReptDrive.config();
-  $('drive-config').innerHTML = `<details${c.url ? '' : ''}><summary>${c.url ? '📁 Resultats al Drive: <b>activat</b>' : '📁 Desar els resultats al Drive (opcional)'}</summary>
+  const estat = !c.url ? '📁 Desar els resultats al Drive (opcional)'
+    : c.clau ? '📁 Resultats al Drive: <b>activat</b>' : '📁 Resultats al Drive: <b>falta la contrasenya</b>';
+  $('drive-config').innerHTML = `<details${c.url && !c.clau ? ' open' : ''}><summary>${estat}</summary>
     <label>URL de l'aplicació web (acaba en <code>/exec</code>)<input id="dr-url" type="url" autocomplete="off" value="${esc(c.url || '')}"></label>
     <label>Contrasenya (la <code>CLAU</code> de l'script)<input id="dr-clau" type="text" autocomplete="off" value="${esc(c.clau || '')}"></label>
     <div class="botons"><button class="secundari" id="dr-desa" type="button">Desa</button>${c.url ? '<button class="secundari" id="dr-treu" type="button">Desactiva</button>' : ''}</div>
