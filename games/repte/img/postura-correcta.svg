@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eaf4fb"/>
+  <rect y="280" width="400" height="20" fill="#c9b79c"/>
+  <!-- taula -->
+  <rect x="230" y="170" width="160" height="9" fill="#8d6e63"/>
+  <rect x="372" y="179" width="9" height="101" fill="#6d4c41"/>
+  <!-- pantalla a l'altura dels ulls -->
+  <rect x="340" y="140" width="6" height="30" fill="#455a64"/>
+  <rect x="320" y="166" width="46" height="5" fill="#455a64"/>
+  <rect x="334" y="80" width="12" height="64" rx="2" fill="#263238"/>
+  <!-- teclat -->
+  <rect x="245" y="164" width="50" height="6" rx="2" fill="#546e7a"/>
+  <!-- cadira -->
+  <rect x="82" y="105" width="11" height="105" rx="4" fill="#37474f"/>
+  <rect x="85" y="203" width="100" height="11" rx="4" fill="#37474f"/>
+  <rect x="131" y="214" width="8" height="48" fill="#37474f"/>
+  <rect x="100" y="260" width="70" height="7" rx="3" fill="#37474f"/>
+  <circle cx="104" cy="272" r="7" fill="#263238"/><circle cx="166" cy="272" r="7" fill="#263238"/>
+  <!-- persona -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="130" y1="196" x2="205" y2="196" stroke="#1e3a8a" stroke-width="20"/>
+    <line x1="205" y1="196" x2="205" y2="272" stroke="#1e3a8a" stroke-width="18"/>
+    <line x1="200" y1="276" x2="228" y2="276" stroke="#222" stroke-width="10"/>
+    <line x1="120" y1="190" x2="120" y2="122" stroke="#e53935" stroke-width="30"/>
+    <line x1="124" y1="128" x2="136" y2="174" stroke="#c62828" stroke-width="14"/>
+    <line x1="136" y1="174" x2="250" y2="166" stroke="#f1c27d" stroke-width="12"/>
+  </g>
+  <circle cx="126" cy="88" r="20" fill="#f1c27d"/>
+  <path d="M106 84 Q110 62 132 66 Q146 70 142 82 L128 78 Q116 76 110 92 Z" fill="#4e342e"/>
+  <circle cx="138" cy="86" r="2.5" fill="#222"/>
+</svg>

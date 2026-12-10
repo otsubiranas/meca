@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eaf4fb"/>
+  <!-- taula vista des de dalt -->
+  <rect y="150" width="400" height="150" fill="#b08968"/>
+  <!-- teclat -->
+  <rect x="40" y="168" width="320" height="112" rx="10" fill="#37474f"/>
+  <g fill="#cfd8dc">
+    <g id="fila">
+      <rect x="52" y="180" width="22" height="20" rx="3"/><rect x="78" y="180" width="22" height="20" rx="3"/>
+      <rect x="104" y="180" width="22" height="20" rx="3"/><rect x="130" y="180" width="22" height="20" rx="3"/>
+      <rect x="156" y="180" width="22" height="20" rx="3"/><rect x="182" y="180" width="22" height="20" rx="3"/>
+      <rect x="208" y="180" width="22" height="20" rx="3"/><rect x="234" y="180" width="22" height="20" rx="3"/>
+      <rect x="260" y="180" width="22" height="20" rx="3"/><rect x="286" y="180" width="22" height="20" rx="3"/>
+      <rect x="312" y="180" width="36" height="20" rx="3"/>
+    </g>
+    <use href="#fila" y="25"/><use href="#fila" y="50"/>
+    <rect x="110" y="255" width="180" height="18" rx="3"/>
+  </g>
+  <!-- mà esquerra: puny tancat amb només l'índex estirat -->
+  <g>
+    <rect x="40" y="30" width="56" height="150" rx="24" fill="#c62828"/>
+    <path d="M66 182 L110 200" stroke="#e0ac69" stroke-width="15" stroke-linecap="round"/>
+    <ellipse cx="80" cy="168" rx="38" ry="30" fill="#f1c27d"/>
+    <path d="M58 150 q-4 18 6 34 M72 146 q-4 20 6 38 M86 146 q-2 20 8 36" stroke="#d49a5a" stroke-width="3" fill="none"/>
+    <path d="M100 160 L130 218" stroke="#f1c27d" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="131" cy="220" r="4" fill="#e0ac69"/>
+  </g>
+  <!-- mà dreta: igual -->
+  <g>
+    <rect x="304" y="30" width="56" height="150" rx="24" fill="#c62828"/>
+    <ellipse cx="320" cy="168" rx="38" ry="30" fill="#f1c27d"/>
+    <path d="M342 150 q4 18 -6 34 M328 146 q4 20 -6 38 M314 146 q2 20 -8 36" stroke="#d49a5a" stroke-width="3" fill="none"/>
+    <path d="M300 160 L270 218" stroke="#f1c27d" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="269" cy="220" r="4" fill="#e0ac69"/>
+  </g>
+</svg>
