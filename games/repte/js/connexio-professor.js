@@ -4,8 +4,10 @@
   const handlers = {};
   const dispara = (ev, data) => (handlers[ev] || []).forEach(h => h(data));
 
-  // Configuració del Drive (es guarda només en aquest ordinador)
-  const drive = JSON.parse(localStorage.getItem('repte-drive') || 'null') || {};
+  // Full de càlcul del Drive on es desen els resultats (aplicació web d'Apps Script: informes/README-drive.md).
+  // La contrasenya NO va aquí (aquesta web és pública): s'escriu un cop a cada ordinador i s'hi queda guardada.
+  const DRIVE_URL = 'https://script.google.com/macros/s/AKfycbwxZetOvJfylXHItYrl_niBulNoOKl79PtUfnKnjnAKF22P0uZS_cpEYyO4gi1bGwqcQA/exec';
+  const drive = Object.assign({ url: DRIVE_URL }, JSON.parse(localStorage.getItem('repte-drive') || 'null') || {});
   window.ReptDrive = {
     config: () => Object.assign({}, drive),
     desa(url, clau) {
@@ -27,7 +29,8 @@
       try { JOCS[f] = await json('data/' + f); }
       catch (e) { JOCS[f] = { titol: f + ' (no s\'ha pogut llegir: ' + e.message + ')', rondes: [] }; }
     }
-    const srv = ServidorNavegador(codi, JOCS, { INFORMES_URL: drive.url || '', INFORMES_CLAU: drive.clau || '' });
+    // Sense contrasenya no s'envia res (el full ho rebutjaria)
+    const srv = ServidorNavegador(codi, JOCS, drive.url && drive.clau ? { INFORMES_URL: drive.url, INFORMES_CLAU: drive.clau } : {});
     return { srv, net };
   })();
   llest.catch(e => { console.error(e); alert('No s\'ha pogut engegar el joc: ' + e.message); });
