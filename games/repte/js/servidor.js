@@ -301,7 +301,7 @@ async function desaAlDrive(p) {
     let r; try { r = JSON.parse(text); } catch (e) { r = { ok: false, error: 'Resposta inesperada del Drive (HTTP ' + resp.status + ')' }; }
     if (!r.ok) throw new Error(r.error || 'error desconegut');
     p.desat = true;
-    return { ok: true, missatge: `Resultats desats al Drive (${resultats.length} alumnes).` };
+    return { ok: true, missatge: `Resultats desats al Drive (${resultats.length} ${resultats.length === 1 ? 'alumne' : 'alumnes'}).` };
   } catch (e) {
     console.error('No s\'han pogut desar els resultats al Drive:', e.message);
     return { ok: false, missatge: 'No s\'han pogut desar al Drive: ' + e.message };
