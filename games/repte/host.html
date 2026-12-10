@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repte! · Professorat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Triar joc -->
+  <section class="pantalla" id="h-inici">
+    <div class="logo">Repte<span>!</span></div>
+    <div class="targeta">
+      <label for="s-joc"><b>Tria el joc</b></label>
+      <select id="s-joc"></select>
+      <button class="primari" id="b-crea">Crea la partida</button>
+      <div class="error" id="e-inici"></div>
+      <div class="drive-config" id="drive-config"></div>
+    </div>
+  </section>
+
+  <!-- Sala d'espera -->
+  <section class="pantalla amagat" id="h-sala">
+    <h2 id="sala-titol"></h2>
+    <div class="pin-caixa">
+      <div>Entra a <span class="url" id="sala-url"></span></div>
+      <div>PIN del joc:</div>
+      <div class="pin" id="sala-pin"></div>
+    </div>
+    <h2><span id="sala-n">0</span> jugadors</h2>
+    <div class="jugadors" id="sala-jugadors"></div>
+    <button class="primari" id="b-comenca" disabled>Comença!</button>
+    <small style="opacity:.7">Clica un nom per expulsar-lo.</small>
+  </section>
+
+  <!-- Pregunta / drecera -->
+  <section class="pantalla dalt amagat" id="h-pregunta">
+    <div class="pregunta-text" id="hq-text"></div>
+    <div class="fila-info">
+      <div class="temps" id="hq-temps"></div>
+      <img class="imatge-pregunta amagat" id="hq-img" alt="">
+      <div class="drecera-caixa amagat" id="hq-drecera"><div class="teclat-icona">⌨️</div>Premeu la combinació al vostre ordinador!</div>
+      <div class="comptador"><b id="hq-resp">0</b>respostes</div>
+    </div>
+    <div class="opcions" id="hq-opcions"></div>
+  </section>
+
+  <!-- Avís i compte enrere abans d'escriure -->
+  <section class="pantalla amagat preparats" id="h-preparats">
+    <div class="nivell" id="hp-nivell"></div>
+    <h1 class="avis-titol">Ara haureu d'escriure aquesta frase</h1>
+    <div class="frase frase-previa" id="hp-frase"></div>
+    <div class="compte" id="hp-compte" aria-live="assertive"></div>
+  </section>
+
+  <!-- Escriptura (cursa) -->
+  <section class="pantalla dalt amagat" id="h-escriptura">
+    <div class="nivell" id="he-nivell"></div>
+    <div class="fila-info">
+      <div class="temps" id="he-temps"></div>
+      <div class="frase" id="he-frase" style="color:#222"></div>
+      <div class="comptador"><b id="he-resp">0</b>han acabat</div>
+    </div>
+    <div class="cursa" id="he-cursa"></div>
+  </section>
+
+  <!-- Resultats d'una ronda -->
+  <section class="pantalla dalt amagat" id="h-resultats">
+    <div class="pregunta-text" id="hr-titol"></div>
+    <div id="hr-cos" style="display:flex;flex-direction:column;align-items:center;gap:16px"></div>
+    <div class="explicacio amagat" id="hr-explicacio"></div>
+    <h2>Classificació</h2>
+    <div class="classif" id="hr-classif"></div>
+  </section>
+
+  <!-- Final -->
+  <section class="pantalla dalt amagat" id="h-final">
+    <div class="cerimonia" id="hf-cerimonia">
+      <canvas class="confeti" id="hf-confeti" aria-hidden="true"></canvas>
+      <div class="focus" aria-hidden="true"></div>
+      <h1 class="cer-titol">🏆 Entrega de premis</h1>
+      <div class="cer-text" id="hf-text" aria-live="polite"></div>
+      <div class="escenari" id="hf-escenari"></div>
+      <div class="public" id="hf-public"></div>
+    </div>
+    <div class="botons cer-botons">
+      <button class="secundari" id="b-repeteix">↺ Torna a fer l'entrega</button>
+    </div>
+    <div class="taules-finals" id="hf-taules">
+    <h2>Classificació</h2>
+    <table class="taula" id="hf-taula"></table>
+    <h2>Velocitat i precisió d'escriptura</h2>
+    <table class="taula" id="hf-escriptura"></table>
+    <div class="botons">
+      <button class="secundari" id="b-csv">⬇ Descarrega CSV</button>
+      <button class="secundari" id="b-nova">Nova partida</button>
+    </div>
+    <div class="drive-estat amagat" id="hf-drive" role="status"><span id="hf-drive-text"></span>
+      <button class="secundari amagat" id="b-desa">↻ Torna a desar al Drive</button></div>
+    </div>
+  </section>
+
+  <div class="peu amagat" id="controls">
+    <button class="secundari" id="b-acaba" title="Acaba la partida ara">Acaba</button>
+    <button class="primari" id="b-seguent">Següent ▶</button>
+  </div>
+
+  <script src="js/xarxa.js"></script>
+  <script src="js/servidor-navegador.js"></script>
+  <script src="js/connexio-professor.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>

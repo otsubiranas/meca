@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repte! · Alumne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="barra amagat" id="barra">
+    <span class="b-jo"><img class="emblema-mini" id="b-emblema" alt=""><span id="b-nom"></span></span>
+    <span id="b-ronda"></span>
+    <span class="punts" id="b-punts">0</span>
+  </div>
+
+  <!-- Entrada -->
+  <section class="pantalla" id="p-entrada">
+    <div class="logo">Repte<span>!</span></div>
+    <form class="targeta" id="f-entrada">
+      <input type="text" id="i-pin" placeholder="PIN del joc" inputmode="numeric" autocomplete="off" maxlength="6">
+      <input type="text" id="i-nom" placeholder="El teu nom" autocomplete="off" maxlength="20">
+      <button class="primari" type="submit">Entra</button>
+      <div class="error" id="e-entrada"></div>
+    </form>
+  </section>
+
+  <!-- Sala: triar personatge -->
+  <section class="pantalla dalt amagat" id="p-sala" style="padding-top:64px">
+    <h1 id="sala-titol">Ja hi ets!</h1>
+    <img class="emblema-gran" id="sala-emblema" alt="">
+    <div class="targeta">
+      <div class="tria-titol">Tria el teu personatge</div>
+      <div class="emblemes" id="emblemes" role="radiogroup" aria-label="Tria el teu personatge"></div>
+    </div>
+    <h2 style="font-size:1.2rem">Mira la pantalla de la classe: hi surts amb el teu personatge. El joc començarà aviat!</h2>
+  </section>
+
+  <!-- Espera -->
+  <section class="pantalla amagat" id="p-espera">
+    <img class="emblema-gran amagat" id="espera-emblema" alt="">
+    <h1 id="espera-titol">Ja hi ets!</h1>
+    <h2 id="espera-text">Mira la pantalla de la classe.</h2>
+  </section>
+
+  <!-- Pregunta -->
+  <section class="pantalla dalt amagat" id="p-pregunta" style="padding-top:70px">
+    <div class="pregunta-text" id="q-text"></div>
+    <img class="imatge-pregunta amagat" id="q-img" alt="">
+    <div class="opcions" id="q-opcions"></div>
+  </section>
+
+  <!-- Drecera -->
+  <section class="pantalla amagat" id="p-drecera">
+    <div class="drecera-caixa">
+      <div class="teclat-icona">⌨️</div>
+      <div id="d-text"></div>
+      <p style="font-size:1rem;color:#666">Prem la combinació de tecles ara. Només tens un intent!</p>
+    </div>
+  </section>
+
+  <!-- Avís i compte enrere abans d'escriure -->
+  <section class="pantalla amagat preparats" id="p-preparats">
+    <div class="nivell" id="pp-nivell"></div>
+    <h1 class="avis-titol">Ara hauràs d'escriure aquesta frase</h1>
+    <div class="frase frase-previa" id="pp-frase"></div>
+    <div class="compte" id="pp-compte" aria-live="assertive"></div>
+  </section>
+
+  <!-- Escriptura -->
+  <section class="pantalla amagat" id="p-escriptura">
+    <div class="nivell" id="e-nivell"></div>
+    <h2 id="e-text"></h2>
+    <div class="frase" id="e-frase"></div>
+    <input class="entrada-oculta" id="e-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <div class="estat-escriptura">
+      <span>⏱ <span id="e-temps">0</span> s</span>
+      <span>❌ <span id="e-errors">0</span> errors</span>
+      <span>🎯 <span id="e-precisio">100</span>%</span>
+    </div>
+    <div class="avis" id="e-avis">Clica sobre la frase si no pots escriure.</div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="pantalla feedback amagat" id="p-feedback">
+    <div class="gran" id="f-icona"></div>
+    <h1 id="f-titol"></h1>
+    <div class="punts-guanyats" id="f-punts"></div>
+    <div id="f-detall" style="font-size:1.3rem;font-weight:700"></div>
+    <div class="explicacio amagat" id="f-explicacio"></div>
+    <h2 id="f-posicio"></h2>
+  </section>
+
+  <!-- Final -->
+  <section class="pantalla dalt amagat" id="p-final" style="padding-top:70px">
+    <h1>Final de la partida!</h1>
+    <div class="fi-cap"><img class="emblema-gran" id="fi-emblema" alt=""><div style="font-size:4rem" id="fi-medalla"></div></div>
+    <h2 id="fi-posicio"></h2>
+    <table class="taula" style="width:min(460px,95vw)" id="fi-taula"></table>
+    <table class="taula" style="width:min(460px,95vw)" id="fi-nivells"></table>
+  </section>
+
+  <script src="js/xarxa.js"></script>
+  <script src="js/connexio-alumne.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

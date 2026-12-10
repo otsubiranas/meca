@@ -1,0 +1,294 @@
+{
+  "titol": "1r Trimestre Guash - Grup 1",
+  "config": {
+    "tempsPregunta": 20,
+    "tempsEscriptura": 90,
+    "ppmObjectiu": 40
+  },
+  "rondes": [
+    {
+      "tipus": "pregunta",
+      "text": "Quants dits es fan servir per escriure amb mecanografia?",
+      "opcions": [
+        "2",
+        "5",
+        "8",
+        "10"
+      ],
+      "correcta": 3,
+      "explicacio": "Tots deu! Cada dit té les seves tecles."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "A quines lletres es col·loquen els dits índex?",
+      "opcions": [
+        "A i Ñ",
+        "F i J",
+        "D i K",
+        "G i H"
+      ],
+      "correcta": 1,
+      "explicacio": "La F i la J tenen un petit relleu per trobar-les sense mirar."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla A?",
+      "opcions": [
+        "Índex esquerre",
+        "Dit petit esquerre",
+        "Anular esquerre",
+        "Polze esquerre"
+      ],
+      "correcta": 1
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla L?",
+      "opcions": [
+        "Índex dret",
+        "Dit del mig dret",
+        "Anular dret",
+        "Dit petit dret"
+      ],
+      "correcta": 2,
+      "explicacio": "Mà dreta a la fila central: J (índex), K (mig), L (anular), Ñ (petit)."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central",
+      "text": "Escriu només amb la fila central",
+      "frase": "la sala fa gala"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla \"espai\"?",
+      "opcions": [
+        "Índex",
+        "Polze",
+        "Dit petit",
+        "Amb qualsevol"
+      ],
+      "correcta": 1
+    },
+    {
+      "tipus": "pregunta",
+      "text": "La postura de la imatge és correcta per escriure bé?",
+      "imatge": "img/postura-incorrecta.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 1,
+      "explicacio": "Esquena corbada, cap massa a prop de la pantalla i peus que no toquen a terra."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Què fa la combinació \"Ctrl + C\"?",
+      "opcions": [
+        "Enganxar",
+        "Copiar",
+        "Desfer",
+        "Tancar"
+      ],
+      "correcta": 1,
+      "temps": 15
+    },
+    {
+      "tipus": "drecera",
+      "text": "Prem ara la drecera per COPIAR",
+      "combinacio": "ctrl+c",
+      "temps": 15,
+      "explicacio": "Copiar és Ctrl + C."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central",
+      "text": "Paraules de la fila central",
+      "frase": "dada salsa falda gas fa sal"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Quina lletra hi ha entre la W i la R?",
+      "opcions": [
+        "Q",
+        "E",
+        "T",
+        "S"
+      ],
+      "correcta": 1
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla T?",
+      "opcions": [
+        "Índex esquerre",
+        "Índex dret",
+        "Dit del mig esquerre",
+        "Polze"
+      ],
+      "correcta": 0,
+      "explicacio": "L'índex esquerre s'encarrega de R, T, F, G, V i B."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla I?",
+      "opcions": [
+        "Índex dret",
+        "Dit del mig dret",
+        "Anular dret",
+        "Dit del mig esquerre"
+      ],
+      "correcta": 1,
+      "explicacio": "La I és just a sobre de la K, que es prem amb el dit del mig dret."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit s'escriu la tecla P?",
+      "opcions": [
+        "Anular dret",
+        "Índex dret",
+        "Dit petit dret",
+        "Dit petit esquerre"
+      ],
+      "correcta": 2
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central + fila de dalt",
+      "text": "Ara també amb la fila de dalt",
+      "frase": "el pare porta la taula al pati"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "La persona de la imatge escriu correctament?",
+      "imatge": "img/dos-dits.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 1,
+      "explicacio": "Només fa servir dos dits. Cal escriure amb els deu dits, cadascun amb les seves tecles, i sense mirar el teclat."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Què fa la combinació \"Ctrl + V\"?",
+      "opcions": [
+        "Copiar",
+        "Retallar",
+        "Enganxar",
+        "Desar"
+      ],
+      "correcta": 2,
+      "temps": 15
+    },
+    {
+      "tipus": "drecera",
+      "text": "Prem ara la drecera per ENGANXAR",
+      "combinacio": "ctrl+v",
+      "temps": 15,
+      "explicacio": "Enganxar és Ctrl + V."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Què fa la combinació \"Ctrl + Z\"?",
+      "opcions": [
+        "Desfer",
+        "Tancar la finestra",
+        "Copiar",
+        "Fer zoom"
+      ],
+      "correcta": 0,
+      "temps": 15
+    },
+    {
+      "tipus": "drecera",
+      "text": "Prem ara la drecera per DESFER",
+      "combinacio": "ctrl+z",
+      "temps": 15,
+      "explicacio": "Desfer és Ctrl + Z."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central + fila de dalt",
+      "text": "Frase amb la fila central i la de dalt",
+      "frase": "el gat salta la paret i surt per la porta"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "La postura de la imatge és correcta per escriure bé?",
+      "imatge": "img/postura-correcta.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 0,
+      "explicacio": "Esquena recta, pantalla a l'altura dels ulls, avantbraços horitzontals i peus a terra."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "On és la tecla L?",
+      "opcions": [
+        "A la fila de dalt",
+        "A la fila central",
+        "A la fila de baix",
+        "A la fila dels números"
+      ],
+      "correcta": 1
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Quin NO és un principi bàsic de la mecanografia?",
+      "opcions": [
+        "Fer servir tots els dits",
+        "Tornar sempre a la fila central",
+        "Mirar el teclat mentre escrius",
+        "Mantenir una bona postura"
+      ],
+      "correcta": 2
+    },
+    {
+      "tipus": "pregunta",
+      "text": "S'ha de deixar un espai després de cada signe de puntuació",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 0,
+      "explicacio": "Després de la coma, el punt, els dos punts... va un espai. Abans, no!"
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Tot el teclat",
+      "text": "Frase amb tot el teclat",
+      "frase": "Avui escrivim sense mirar el teclat, amb calma i bona postura."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Què és més important quan comencem a aprendre mecanografia?",
+      "opcions": [
+        "Escriure molt ràpid",
+        "Ser precís i no mirar el teclat",
+        "Fer servir només dos dits",
+        "Escriure en majúscules"
+      ],
+      "correcta": 1,
+      "explicacio": "Primer la precisió; la velocitat arriba sola amb la pràctica."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Aprendre mecanografia ens serà útil tota la vida",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 0
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Tot el teclat",
+      "text": "Repte final!",
+      "frase": "Quan copiem, enganxem o desfem, les dreceres ens estalvien molt de temps.",
+      "temps": 120
+    }
+  ]
+}

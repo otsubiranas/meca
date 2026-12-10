@@ -1,0 +1,170 @@
+{
+  "titol": "1r Trimestre Guash - Grup 2",
+  "config": {
+    "tempsPregunta": 30,
+    "tempsEscriptura": 90,
+    "ppmObjectiu": 25
+  },
+  "rondes": [
+    {
+      "tipus": "pregunta",
+      "text": "Quants dits fem servir per escriure amb mecanografia?",
+      "opcions": [
+        "2",
+        "5",
+        "8",
+        "10"
+      ],
+      "correcta": 3,
+      "explicacio": "Tots deu! Cada dit té les seves tecles."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Les tecles F i J tenen una ratlleta. Per a què serveix?",
+      "opcions": [
+        "Per trobar-les sense mirar",
+        "Per decorar",
+        "Perquè no es trenquin",
+        "Per prémer més fort"
+      ],
+      "correcta": 0,
+      "explicacio": "Amb la ratlleta, els índexs troben el seu lloc sense mirar el teclat."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "On posem els dits índex?",
+      "opcions": [
+        "F i J",
+        "A i L",
+        "G i H",
+        "D i K"
+      ],
+      "correcta": 0,
+      "explicacio": "L'índex esquerre a la F i el dret a la J."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central",
+      "text": "Escriu només amb la fila central",
+      "frase": "sala fada gas salsa"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit premem la barra d'espai?",
+      "opcions": [
+        "Índex",
+        "Polze",
+        "Dit petit",
+        "Amb qualsevol"
+      ],
+      "correcta": 1,
+      "explicacio": "Els polzes descansen sobre la barra d'espai."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Aquesta postura és correcta per escriure bé?",
+      "imatge": "img/postura-correcta.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 0,
+      "explicacio": "Esquena recta, pantalla a l'altura dels ulls, avantbraços horitzontals i peus a terra."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "On és la tecla A?",
+      "opcions": [
+        "A la fila de dalt",
+        "A la fila central",
+        "A la fila de baix"
+      ],
+      "correcta": 1,
+      "explicacio": "La A és a la fila central, on descansen els dits."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Amb quin dit escrivim la A?",
+      "opcions": [
+        "Índex esquerre",
+        "Dit petit esquerre",
+        "Polze",
+        "Dit del mig"
+      ],
+      "correcta": 1,
+      "explicacio": "El dit petit esquerre s'encarrega de la A."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central",
+      "text": "Una frase amb la fila central",
+      "frase": "la fada fa la salsa"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Aquesta postura és correcta per escriure bé?",
+      "imatge": "img/postura-incorrecta.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 1,
+      "explicacio": "Esquena corbada, cap massa a prop de la pantalla i peus que no toquen a terra."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "On és la tecla E?",
+      "opcions": [
+        "A la fila de dalt",
+        "A la fila central",
+        "A la fila de baix"
+      ],
+      "correcta": 0,
+      "explicacio": "La E és a la fila de dalt. L'escrivim amb el dit del mig esquerre."
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central + fila de dalt",
+      "text": "Ara també amb la fila de dalt",
+      "frase": "el gat i la tortuga"
+    },
+    {
+      "tipus": "pregunta",
+      "text": "La persona de la imatge escriu bé?",
+      "imatge": "img/dos-dits.svg",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 1,
+      "explicacio": "Només fa servir dos dits. Cal escriure amb els deu dits."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "Mentre escrivim, on hem de mirar?",
+      "opcions": [
+        "A la pantalla",
+        "Al teclat",
+        "A les mans",
+        "Al company"
+      ],
+      "correcta": 0,
+      "explicacio": "Els dits troben les tecles sols: els ulls, a la pantalla."
+    },
+    {
+      "tipus": "pregunta",
+      "text": "La mecanografia ens servirà tota la vida.",
+      "opcions": [
+        "Cert",
+        "Fals"
+      ],
+      "correcta": 0
+    },
+    {
+      "tipus": "escriptura",
+      "nivell": "Fila central + fila de dalt",
+      "text": "Frase final!",
+      "frase": "el llapis i el paper"
+    }
+  ]
+}
