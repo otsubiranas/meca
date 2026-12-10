@@ -10,7 +10,7 @@ const emb = n => `<img class="emb" src="img/riders/rider${String(n).padStart(2, 
 function mostra(id) {
   document.querySelectorAll('.pantalla').forEach(s => s.classList.add('amagat'));
   $(id).classList.remove('amagat');
-  $('controls').classList.toggle('amagat', ['h-inici', 'h-sala', 'h-final'].includes(id));
+  $('controls').classList.toggle('amagat', ['h-inici', 'h-sala', 'h-normes', 'h-final'].includes(id));
 }
 
 /* ---------- Inici: llista de jocs ---------- */
@@ -68,6 +68,7 @@ socket.on('connect', () => {
     if (!r.ok) { sessionStorage.removeItem('repte-host'); sessio = null; return; }
     jugadors = r.jugadors;
     if (r.fase === 'sala') entraSala(r.titol, r.pin);
+    else if (r.fase === 'normes') mostraNormes();
   });
 });
 
@@ -86,7 +87,14 @@ $('sala-jugadors').onclick = e => {
 };
 socket.on('jugadors', llista => { jugadors = llista; pintaJugadors(); });
 
-$('b-comenca').onclick = () => socket.emit('host:comenca');
+$('b-comenca').onclick = () => { socket.emit('host:normes'); mostraNormes(); };
+$('b-somhi').onclick = () => socket.emit('host:comenca');
+function mostraNormes() {
+  // reinicia l'animació de les targetes cada cop que es mostra
+  document.querySelectorAll('#h-normes .norma').forEach(n => { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; });
+  mostra('h-normes');
+  $('b-somhi').focus();
+}
 $('b-seguent').onclick = () => socket.emit('host:seguent');
 $('b-acaba').onclick = () => { if (confirm('Segur que vols acabar la partida ara?')) socket.emit('host:acaba'); };
 document.addEventListener('keydown', e => {

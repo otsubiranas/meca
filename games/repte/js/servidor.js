@@ -362,7 +362,13 @@ io.on('connection', socket => {
 
   const hostP = () => { const p = partides.get(socket.data.hostPin); return p && p.hostSocket === socket.id ? p : null; };
 
-  socket.on('host:comenca', () => { const p = hostP(); if (p && p.fase === 'sala') { p.idx = 0; iniciaRonda(p); } });
+  // Pantalla de normes abans de la primera ronda
+  socket.on('host:normes', () => {
+    const p = hostP(); if (!p || p.fase !== 'sala') return;
+    p.fase = 'normes';
+    io.to('jug:' + p.pin).emit('normes');
+  });
+  socket.on('host:comenca', () => { const p = hostP(); if (p && (p.fase === 'sala' || p.fase === 'normes')) { p.idx = 0; iniciaRonda(p); } });
   socket.on('host:seguent', () => {
     const p = hostP(); if (!p) return;
     if (p.fase === 'ronda') return tancaRonda(p);
@@ -405,6 +411,7 @@ io.on('connection', socket => {
     cb({ ok: true, id: j.id, nom, emblema, titol: p.joc.titol });
     emetHost(p, 'jugadors', llistaJugadors(p));
     if (p.fase === 'ronda') socket.emit('ronda', rondaPublica(p.joc.rondes[p.idx], p.idx, p.joc.rondes.length));
+    else if (p.fase === 'normes') socket.emit('normes');
   });
 
   socket.on('jug:reconnecta', ({ pin, id }, cb) => {
@@ -418,7 +425,8 @@ io.on('connection', socket => {
     emetHost(p, 'jugadors', llistaJugadors(p));
     if (p.fase === 'ronda' && !p.respostes.has(id)) {
       socket.emit('ronda', rondaPublica(p.joc.rondes[p.idx], p.idx, p.joc.rondes.length));
-    } else if (p.fase === 'final') finalitza(p);
+    } else if (p.fase === 'normes') socket.emit('normes');
+    else if (p.fase === 'final') finalitza(p);
   });
 
   const jugCtx = () => {

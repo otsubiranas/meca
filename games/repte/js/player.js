@@ -76,6 +76,7 @@ socket.on('connect', () => {
     setEmblema(r.emblema);
     setPunts(r.total);
     if (r.fase === 'sala') mostraSala(r.nom);
+    else if (r.fase === 'normes') mostraNormesAlumne();
     else if ($('p-entrada').classList.contains('amagat') === false) {
       $('espera-titol').textContent = 'Has tornat, ' + r.nom + '!';
       $('espera-text').textContent = 'Espera la següent ronda.';
@@ -83,6 +84,14 @@ socket.on('connect', () => {
     }
   });
 });
+
+// Normes: es llegeixen a la pantalla gran
+function mostraNormesAlumne() {
+  $('espera-titol').textContent = 'Abans de començar…';
+  $('espera-text').textContent = 'Llegeix les normes a la pantalla de la classe. 📋';
+  mostra('p-espera');
+}
+socket.on('normes', mostraNormesAlumne);
 
 socket.on('expulsat', () => {
   localStorage.removeItem('repte-sessio'); sessio = null;

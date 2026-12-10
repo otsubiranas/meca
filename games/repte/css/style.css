@@ -341,3 +341,23 @@ button.opcio { width: 100%; }
 .drive-config .botons { justify-content: flex-start; margin: 8px 0; }
 .drive-config small { color: #666; }
 .avis-prova { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #ffd23f; color: #222; text-align: center; font-weight: 700; padding: 4px 10px; font-size: .9rem; }
+
+/* ---------- Normes abans de començar ---------- */
+.normes { justify-content: center; gap: 22px; }
+.normes .titol { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; margin: 0; }
+.normes .titol span { color: #ffd23f; }
+.normes-llista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(1100px, 94vw); }
+.norma { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; text-align: left;
+  background: #fff; color: var(--text); border-radius: 14px; padding: 20px 24px; box-shadow: 0 6px 0 rgba(0,0,0,.25);
+  border-left: 12px solid var(--c); opacity: 0; animation: normaEntra .6s cubic-bezier(.2,1.3,.4,1) forwards; }
+.norma:nth-child(1) { --c: var(--op0); animation-delay: .2s; }
+.norma:nth-child(2) { --c: var(--op1); animation-delay: .9s; }
+.norma:nth-child(3) { --c: var(--op2); animation-delay: 1.6s; }
+.norma:nth-child(4) { --c: var(--op3); animation-delay: 2.3s; }
+.norma .icona { font-size: 3.2rem; width: 4.2rem; height: 4.2rem; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--c) 15%, #fff); }
+.norma h2 { margin: 0 0 4px; font-size: 1.6rem; color: var(--c); }
+.norma p { margin: 0; font-size: 1.2rem; line-height: 1.35; }
+.normes #b-somhi { font-size: 1.4rem; padding: 14px 40px; }
+@keyframes normaEntra { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .norma { animation: none; opacity: 1; } }
+@media (max-width: 760px) { .normes-llista { grid-template-columns: 1fr; } .norma { padding: 14px 16px; gap: 12px; } .norma .icona { font-size: 2.2rem; width: 3rem; height: 3rem; } .norma h2 { font-size: 1.25rem; } .norma p { font-size: 1rem; } }
